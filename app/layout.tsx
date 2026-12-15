@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Khlang Coming Soon",
-  description: "Khlang is coming soon. Stay tuned.",
+  title: "KHLANG ขลัง | เทียนแห่งเจตนา",
+  description: "สำรวจเทียนดอกบัวและความหมายของแต่ละสีจาก KHLANG",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="th">
       <body>{children}</body>
     </html>
   );

@@ -1,16 +1,13 @@
-# Khlang
+# KHLANG
 
-A responsive Next.js and React coming-soon page.
+Thai-language candle storefront adapted from the KHLANG Figma Make project. The catalog, cart, checkout, and order tracking can be explored using demo data. The cart is kept in the current browser tab, and checkout runs as a local simulation.
 
 ## Development
 
-Install dependencies with `bun install`, then run `bun run dev`.
-Open http://localhost:3000.
+Install dependencies with `bun install` and run `bun run dev`. Open http://localhost:3000.
 
-## Checks and production
+## Production export
 
-- `bun run typecheck` checks TypeScript.
-- `bun run build` creates the production build.
-- `bun run start` serves the production build.
+Run `bun run typecheck` and `bun run build`. The production site is written to `out/` and can be served by a static web host.
 
-Edit `app/page.tsx` to change the text and `app/globals.css` to change the styling.
+Use `KHLANG-DEMO` on the tracking screen to view a sample order status.
