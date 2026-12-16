@@ -341,6 +341,49 @@ function Guide({ selected, setSelected, navigate }: { selected: Candle; setSelec
   </div>;
 }
 
+function RitualVideo({ url, label, onEnded }: { url: string; label: string; onEnded: () => void }) {
+  const [source, setSource] = useState<string>();
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let objectUrl: string | undefined;
+    async function load() {
+      try {
+        const response = await fetch(url, {
+          headers: { Range: "bytes=0-1" },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`Video request returned ${response.status}`);
+        if (response.status === 206) {
+          await response.body?.cancel();
+          setSource(url);
+          return;
+        }
+        // A local Blob lets Safari seek when the host only serves the full file.
+        const clip = await response.blob();
+        if (controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(clip);
+        setSource(objectUrl);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    void load();
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [url]);
+
+  return <>
+    <video controls autoPlay muted playsInline aria-label={label} src={source} onEnded={onEnded} />
+    {!source && <p className="ritual-video-status" role="status">
+      {failed ? <a href={url}>Open video file</a> : "Loading video…"}
+    </p>}
+  </>;
+}
+
 function Rituals() {
   const videos = ["/videos/ritual-1.mp4", "/videos/ritual-1216-edit.mp4"];
   const [videoIndex, setVideoIndex] = useState(0);
@@ -348,15 +391,10 @@ function Rituals() {
     <div className="ritual-hero"><img src="/assets/blessing-wealth.png" alt="Auspicious Chinese calligraphy" /><div><span>01 / ORIGIN</span><h2>Auspicious Calligraphy,<br />Lotus Flowers, and Candlelight</h2><p>Auspicious Chinese calligraphy appears alongside lotus motifs and candlelight.</p></div></div>
     <div className="ritual-chapters"><article><span>02</span><h3>Consecration</h3><p>Consecration details are pending.</p></article><article><span>03</span><h3>Setting an Intention</h3><p>Write a personal promise and keep it private.</p></article></div>
     <div className="ritual-videos">
-      <video
+      <RitualVideo
         key={videos[videoIndex]}
-        controls
-        autoPlay
-        muted
-        playsInline
-        preload="metadata"
-        aria-label={`Ritual video ${videoIndex + 1}`}
-        src={videos[videoIndex]}
+        label={`Ritual video ${videoIndex + 1}`}
+        url={videos[videoIndex]}
         onEnded={() => setVideoIndex((current) => (current + 1) % videos.length)}
       />
       <div className="ritual-video-navigation">
