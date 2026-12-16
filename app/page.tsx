@@ -438,7 +438,7 @@ function Tracking() {
 function Contact() {
   const [open, setOpen] = useState(0);
   const faq = [["How much does each product cost?", `${productPrices}. KHLANG packaging is included.`], ["How do shipping and returns work?", "The shipping and returns policy is pending."], ["Will my wish be published?", "Your wish stays private. This demo does not send or publish it."]];
-  return <div className="contact-page inner-page"><PageTitle eyebrow="Contact & FAQ" title="Get in Touch" text="Find contact details and answers to common questions." /><div className="contact-grid"><aside><h2>Contact KHLANG</h2><div><a href="https://www.instagram.com/khlang.bkk/">Instagram · @khlang.bkk</a></div></aside><section><h2>Frequently Asked Questions</h2>{faq.map(([q, a], i) => <div className="faq" key={q}><button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}><b>{q}</b><Icon name={open === i ? "minus" : "plus"} /></button>{open === i && <p>{a}</p>}</div>)}</section></div></div>;
+  return <div className="contact-page inner-page"><PageTitle eyebrow="Contact & FAQ" title="Get in Touch" text="Find contact details and answers to common questions." /><div className="contact-grid"><aside><h2>Contact KHLANG</h2><div><a href="https://www.instagram.com/khlang.bkk/">Instagram · @khlang.bkk</a><span>Facebook · Khlang.bkk</span></div></aside><section><h2>Frequently Asked Questions</h2>{faq.map(([q, a], i) => <div className="faq" key={q}><button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}><b>{q}</b><Icon name={open === i ? "minus" : "plus"} /></button>{open === i && <p>{a}</p>}</div>)}</section></div></div>;
 }
 
 function PageTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
