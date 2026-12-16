@@ -385,7 +385,7 @@ function RitualVideo({ url, label, onEnded }: { url: string; label: string; onEn
 }
 
 function Rituals() {
-  const videos = ["/videos/ritual-1.mp4", "/videos/ritual-1216-edit.mp4"];
+  const videos = ["/videos/ritual-1-720p.mp4", "/videos/ritual-1216-edit-720p.mp4"];
   const [videoIndex, setVideoIndex] = useState(0);
   return <div className="ritual-page inner-page"><PageTitle eyebrow="Rituals & ceremonies" title="Rituals, Then and Now" text="Explore the meanings of auspicious calligraphy, lotus flowers, and candlelight." />
     <div className="ritual-hero"><img src="/assets/blessing-wealth.png" alt="Auspicious Chinese calligraphy" /><div><span>01 / ORIGIN</span><h2>Auspicious Calligraphy,<br />Lotus Flowers, and Candlelight</h2><p>Auspicious Chinese calligraphy appears alongside lotus motifs and candlelight.</p></div></div>
